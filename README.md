@@ -68,4 +68,3 @@ Search the repo for these and replace them:
 | Salmon | `#D9734E` | Buttons only |
 
 Fonts: Fraunces (headings) and Inter (body), from Google Fonts.
-#tidewaterstory
