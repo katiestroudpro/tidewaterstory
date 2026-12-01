@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Tidewater Story</title>
+  <meta name="description" content="Tell Katie about your project or book a free call.">
+  <meta property="og:title" content="Contact | Tidewater Story">
+  <meta property="og:description" content="Tell Katie about your project or book a free call.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER: copy changes to every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Tidewater Story home">
+        <span class="brand-name">tidewater</span>
+        <span class="brand-sub">STORY</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/work.html">Work &amp; writing</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html" aria-current="page">Contact</a></li>
+        <li><a class="btn" href="https://cal.com/katiethepro" target="_blank" rel="noopener">Book a free call</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" style="padding-bottom:2rem">
+      <div class="container narrow">
+        <p class="eyebrow">Contact</p>
+        <h1>Tell me about your project</h1>
+        <p class="lead">This takes about five minutes and gives me what I need to send you a useful reply. Prefer to talk first? <a href="https://cal.com/katiethepro" target="_blank" rel="noopener">Book a free call</a> instead.</p>
+      </div>
+    </section>
+    <section style="padding-top:0">
+      <div class="container narrow">
+        <form class="form" name="intake" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website" enctype="multipart/form-data">
+          <input type="hidden" name="form-name" value="intake">
+          <p class="hidden"><label>Leave this empty: <input name="company-website"></label></p>
+
+          <fieldset>
+            <legend>About you</legend>
+            <div class="field-row">
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
+              <div class="field"><label for="business">Business name</label><input id="business" name="business" type="text" required autocomplete="organization"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+              <div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2"></div>
+              <div class="field"><label for="website">Current website <span class="hint">(if you have one)</span></label><input id="website" name="website" type="url" placeholder="https://"></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your business</legend>
+            <div class="field"><label for="what">What does your business do, and who are your customers?</label><textarea id="what" name="what" required></textarea></div>
+            <div class="field"><label for="years">How long have you been in business?</label><input id="years" name="years" type="text"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>What you need</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="services[]" value="Logo design"> Logo design</label>
+              <label><input type="checkbox" name="services[]" value="Simple website"> Simple website</label>
+              <label><input type="checkbox" name="services[]" value="Do-it-yourself site coaching"> Do-it-yourself site coaching</label>
+              <label><input type="checkbox" name="services[]" value="Ongoing support"> Ongoing support</label>
+              <label><input type="checkbox" name="services[]" value="Presentation consulting"> Presentation consulting</label>
+              <label><input type="checkbox" name="services[]" value="Backstory"> Backstory</label>
+              <label><input type="checkbox" name="services[]" value="Brand starter package"> Brand starter package</label>
+              <label><input type="checkbox" name="services[]" value="Not sure yet"> Not sure yet</label>
+            </div>
+            <div class="field" style="margin-top:1.2rem"><label for="assets">What do you already have? <span class="hint">Logo, brand colors, domain name, photos, written copy</span></label><textarea id="assets" name="assets"></textarea></div>
+            <div class="field"><label for="goals">What should change because of this work? <span class="hint">Sites or brands you like or dislike are helpful too</span></label><textarea id="goals" name="goals"></textarea></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Timing and budget</legend>
+            <div class="field-row">
+              <div class="field"><label for="deadline">Deadline or event <span class="hint">(if any)</span></label><input id="deadline" name="deadline" type="text"></div>
+              <div class="field"><label for="budget">Budget range</label>
+                <select id="budget" name="budget">
+                  <option value="">Choose one</option>
+                  <option>Under $[___]</option>
+                  <option>$[___]&ndash;$[___]</option>
+                  <option>$[___]&ndash;$[___]</option>
+                  <option>Over $[___]</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Anything else</legend>
+            <div class="field"><label for="notes">Notes, special requests, or other people involved in the project</label><textarea id="notes" name="notes"></textarea></div>
+            <div class="field"><label for="file">Attach a file <span class="hint">(optional, under 8 MB)</span></label><input id="file" name="file" type="file"></div>
+            <div class="field"><label for="source">How did you hear about Tidewater Story?</label><input id="source" name="source" type="text"></div>
+          </fieldset>
+
+          <p class="hint">I&rsquo;ll only use your information to reply to you. See the <a href="/privacy.html">privacy policy</a>.</p>
+          <div><button class="btn" type="submit">Send</button></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: copy changes to every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Tidewater Story</div>
+          <p>Brand, website and story work for small businesses. Based in the Pacific Northwest, working with clients anywhere.</p>
+        </div>
+        <div>
+          <ul>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/work.html">Work &amp; writing</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li><a href="https://cal.com/katiethepro" target="_blank" rel="noopener">Book a call</a></li>
+            <li><a href="mailto:hello@tidewaterstory.com">hello@tidewaterstory.com</a></li>
+            <li><a href="/pay.html">Pay an invoice</a></li>
+            <li><a href="/privacy.html">Privacy &amp; terms</a></li>
+            <!-- Add when ready: <li><a href="GOOGLE_BUSINESS_PROFILE_URL">Find us on Google</a></li> -->
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; <span data-year>2026</span> Tidewater Story. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
