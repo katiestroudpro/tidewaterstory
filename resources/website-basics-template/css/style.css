@@ -1,0 +1,132 @@
+/* =========================================================
+   YOUR COLORS: change these six codes and the whole site
+   follows. Find codes by searching "color picker" in Google.
+   ========================================================= */
+:root {
+  --main-color: #1F3A4D;      /* header, headings */
+  --accent-color: #D9734E;    /* buttons, highlights */
+  --link-color: #3E7C7A;      /* links */
+  --background: #F4EFE6;      /* page background */
+  --box-color: #FFFFFF;       /* boxes and forms */
+  --text-color: #1C2B33;      /* body text */
+}
+
+/* FONTS: try "Georgia, serif" or "Verdana, sans-serif" */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-color);
+  background: var(--background);
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--main-color);
+  line-height: 1.2;
+}
+h1 { font-size: 40px; margin: 0 0 16px; }
+h2 { font-size: 28px; margin: 0 0 12px; }
+
+a { color: var(--link-color); }
+
+/* HEADER */
+.site-header {
+  background: var(--main-color);
+  color: #FFFFFF;
+  padding: 16px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.business-name {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: bold;
+}
+nav a {
+  color: #FFFFFF;
+  text-decoration: none;
+  margin-left: 24px;
+  font-weight: bold;
+}
+nav a:hover { text-decoration: underline; }
+
+/* PAGE SECTIONS */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+section, .newsletter { margin-bottom: 48px; }
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+ul { padding-left: 24px; }
+li { margin-bottom: 8px; }
+
+/* NEWSLETTER BOX */
+.newsletter {
+  background: var(--box-color);
+  border-top: 6px solid var(--accent-color);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+/* CONTACT PAGE */
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+.contact-details h2 { font-size: 22px; }
+.contact-form {
+  background: var(--box-color);
+  border-radius: 12px;
+  padding: 28px;
+}
+.note { font-size: 15px; font-style: italic; }
+
+/* FORMS */
+label {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0 4px;
+}
+input, textarea {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #999999;
+  border-radius: 6px;
+}
+button {
+  margin-top: 16px;
+  background: var(--accent-color);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* FOOTER */
+.site-footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 15px;
+  border-top: 1px solid #CCCCCC;
+}

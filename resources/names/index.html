@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class sign-ups | Tidewater Story</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --deep:#1F3A4D; --tide:#3E7C7A; --kelp:#8FA98B; --drift:#D9C7A7; --fog:#F4EFE6; --salmon:#D9734E; --ink:#1C2B33; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: var(--fog); color: var(--ink); }
+    header { background: var(--deep); color: var(--fog); padding: 2rem clamp(1.25rem, 5vw, 4rem); }
+    .eyebrow { margin: 0 0 .5rem; font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--drift); }
+    h1 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; }
+    header p.lead { margin: .75rem 0 0; font-size: 1.15rem; max-width: 46rem; color: #D7DEE2; }
+    main { padding: 2rem clamp(1.25rem, 5vw, 4rem) 4rem; }
+    .flow { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 0 0 2rem; font-weight: 600; color: var(--deep); }
+    .flow span.box { background: #fff; border: 2px solid var(--drift); border-radius: 999px; padding: .4rem 1rem; }
+    .flow span.arrow { color: var(--salmon); font-size: 1.4rem; }
+    .banner { background: var(--kelp); color: var(--ink); border-radius: 10px; padding: .9rem 1.2rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .count { font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; color: var(--deep); margin: 0 0 1rem; }
+    ul#names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    ul#names li { background: #fff; border-top: 6px solid var(--salmon); border-radius: 10px; padding: 1.1rem 1.25rem; font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; color: var(--deep); animation: pop .4s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .empty { color: #4A5A63; font-size: 1.1rem; }
+    .admin { margin-top: 3rem; }
+    .admin button { background: var(--salmon); color: #fff; border: 0; border-radius: 8px; padding: .7rem 1.2rem; font: inherit; font-weight: 600; cursor: pointer; }
+    footer { padding: 1.5rem clamp(1.25rem, 5vw, 4rem); font-size: .9rem; color: #4A5A63; }
+    footer a { color: var(--tide); }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Website Basics · class demo</p>
+    <h1>Who signed up?</h1>
+    <p class="lead">Each name below came from the newsletter form on a "My Business" page. You typed something in (input), a small program on this site saved it, and this page shows it (output).</p>
+  </header>
+  <main>
+    <div class="flow" aria-label="How the demo works">
+      <span class="box">Your form</span><span class="arrow" aria-hidden="true">→</span>
+      <span class="box">A function on tidewaterstory.com</span><span class="arrow" aria-hidden="true">→</span>
+      <span class="box">Saved names</span><span class="arrow" aria-hidden="true">→</span>
+      <span class="box">This page</span>
+    </div>
+    <div class="banner" id="banner" hidden>Thanks! Your name was added. Look for it below.</div>
+    <p class="count" id="count" aria-live="polite">Loading names…</p>
+    <ul id="names"></ul>
+    <div class="admin" id="admin" hidden>
+      <button type="button" id="clear">Clear all names</button>
+    </div>
+  </main>
+  <footer>Only a first name and last initial are shown. Names are cleared after each class. <a href="/">Tidewater Story</a></footer>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.has("added")) document.getElementById("banner").hidden = false;
+    if (params.has("admin")) document.getElementById("admin").hidden = false;
+
+    const list = document.getElementById("names");
+    const count = document.getElementById("count");
+    let shown = 0;
+
+    async function load() {
+      try {
+        const res = await fetch("/api/names", { cache: "no-store" });
+        const names = await res.json();
+        if (names.length !== shown) {
+          list.replaceChildren();
+          names.forEach((n) => {
+            const li = document.createElement("li");
+            li.textContent = n.name;
+            list.appendChild(li);
+          });
+          shown = names.length;
+        }
+        count.textContent = names.length === 0
+          ? "No names yet. Be the first!"
+          : names.length === 1 ? "1 person has signed up" : names.length + " people have signed up";
+      } catch (e) {
+        count.textContent = "Couldn't load names right now. Refresh to try again.";
+      }
+    }
+    load();
+    setInterval(load, 3000);
+
+    document.getElementById("clear").addEventListener("click", async () => {
+      const key = prompt("Admin key");
+      if (!key) return;
+      const res = await fetch("/api/names", { method: "DELETE", headers: { "x-admin-key": key } });
+      alert(res.ok ? "Cleared." : "That key didn't work.");
+      shown = -1; load();
+    });
+  </script>
+</body>
+</html>

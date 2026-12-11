@@ -1,0 +1,7 @@
+{
+  "name": "tidewaterstory",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}
